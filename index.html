@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARI PH - POS Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="full-page-container">
+        <div class="branding-panel">
+            <div class="content-center">
+                <img src="basket.png" alt="Sari PH Logo" class="main-logo">
+                <h1 class="brand-text">S A R I P H</h1>
+            </div>
+        </div>
+
+        <div class="login-panel">
+            <div class="form-wrapper">
+                <div class="header-section">
+                    <img src="basket.png" alt="POS Logo" class="small-logo">
+                    <h2>POS Login</h2>
+                </div>
+
+                <form id="loginForm">
+                    <div class="field-group">
+                        <label for="usernameField">Enter username <span class="required-mark">*</span></label>
+                        <div class="input-container">
+                            <img src="user.png" class="input-icon" alt="">
+                            <input type="text" id="usernameField" placeholder="username" required>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="passwordField">Enter password <span class="required-mark">*</span></label>
+                        <div class="input-container">
+                            <img src="pass.png" class="input-icon" alt="">
+                            <input type="password" id="passwordField" placeholder="password" required>
+                        </div>
+                    </div>
+
+                    <div class="utility-links">
+                        <a href="#" id="forgotLink">forgot password</a>
+                        <a href="#" id="registerLink">Register account</a>
+                    </div>
+
+                    <button type="submit" class="login-button">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="forgotOverlay">
+        <div class="modal-box">
+            <h3>Reset Password</h3>
+            <p>Enter your email or username to receive a reset link.</p>
+            <input type="text" placeholder="Username or Email" class="modal-input">
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="closeForgot">Cancel</button>
+                <button class="modal-btn submit">Send Link</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="registerOverlay">
+        <div class="modal-box">
+            <h3>Create Account</h3>
+            <p>Enter your details to register as a new user.</p>
+            <div class="modal-field">
+                <input type="text" placeholder="Full Name" class="modal-input">
+            </div>
+            <div class="modal-field">
+                <input type="email" placeholder="Email Address" class="modal-input">
+            </div>
+            <div class="modal-field">
+                <input type="password" placeholder="Password" class="modal-input">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="closeRegister">Cancel</button>
+                <button class="modal-btn submit">Register</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Selectors
+        const forgotOverlay = document.getElementById('forgotOverlay');
+        const registerOverlay = document.getElementById('registerOverlay');
+
+        // Link Selectors
+        const forgotLink = document.getElementById('forgotLink');
+        const registerLink = document.getElementById('registerLink');
+
+        // Close Selectors
+        const closeForgot = document.getElementById('closeForgot');
+        const closeRegister = document.getElementById('closeRegister');
+
+        // Event Listeners
+        forgotLink.onclick = (e) => { e.preventDefault(); forgotOverlay.style.display = 'flex'; }
+        registerLink.onclick = (e) => { e.preventDefault(); registerOverlay.style.display = 'flex'; }
+
+        closeForgot.onclick = () => { forgotOverlay.style.display = 'none'; }
+        closeRegister.onclick = () => { registerOverlay.style.display = 'none'; }
+
+        // Close on outside click
+        window.onclick = (e) => {
+            if (e.target === forgotOverlay) forgotOverlay.style.display = 'none';
+            if (e.target === registerOverlay) registerOverlay.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
